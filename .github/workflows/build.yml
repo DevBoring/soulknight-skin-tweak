@@ -14,6 +14,12 @@ jobs:
       - name: Install ldid
         run: brew install ldid || true
 
+      - name: Detect iOS SDK version
+        run: |
+          SDK_VERSION=$(xcodebuild -showsdks | grep -oE 'iphoneos[0-9.]+' | sort -V | tail -1 | sed 's/iphoneos//')
+          echo "Detected iOS SDK: $SDK_VERSION"
+          echo "SDKVERSION=$SDK_VERSION" >> $GITHUB_ENV
+
       - name: Clone Theos
         run: |
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
