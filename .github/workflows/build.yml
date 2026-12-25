@@ -27,16 +27,15 @@ jobs:
           echo "$HOME/theos/bin" >> $GITHUB_PATH
 
       - name: Build tweak
-        run: make package
+        run: make
         env:
           THEOS_DEVICE_IP: 127.0.0.1
 
       - name: Sign dylib
-        run: ldid -S *.dylib || true
+        run: ldid -S .theos/obj/debug/arm64/*.dylib || true
 
       - uses: actions/upload-artifact@v4
         with:
           name: soulknight-dylib
           path: |
-            *.dylib
-            *.deb
+            .theos/obj/debug/arm64/*.dylib
